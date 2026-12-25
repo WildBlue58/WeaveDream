@@ -75,6 +75,17 @@ pnpm build
 pnpm preview
 ```
 
+## Vercel 部署
+
+线上版本由 Vercel 的 `Production` 环境从 GitHub `master` 分支自动构建，无需配置后端或环境变量：
+
+- **构建命令**：`pnpm build`
+- **输出目录**：`dist`
+- **生产地址**：[weave-dream.vercel.app](https://weave-dream.vercel.app/)
+- **路由配置**：`vercel.json` 已将页面路由回退到 `index.html`
+
+向 `master` 合入提交并推送后，Vercel 会重新执行生产构建并更新线上地址。
+
 ## 设计与交互
 
 设计方向是 **“石墨工作台上的暖白纸张”**：
