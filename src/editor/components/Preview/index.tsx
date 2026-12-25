@@ -2,7 +2,7 @@ import { Modal } from 'antd';
 import { useComponentsStore } from '../../stores/components';
 import { useComponentConfigStore } from '../../stores/component-config';
 import type { Component } from '../../stores/components';
-import React from 'react';
+import React, { useEffect } from 'react';
 
 interface PreviewProps {
   open: boolean;
@@ -12,6 +12,23 @@ interface PreviewProps {
 export function Preview({ open, onClose }: PreviewProps) {
   const { components } = useComponentsStore();
   const { componentConfig } = useComponentConfigStore();
+
+  useEffect(() => {
+    if (!open) {
+      return;
+    }
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        event.stopPropagation();
+        onClose();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown, true);
+    return () => window.removeEventListener("keydown", handleKeyDown, true);
+  }, [open, onClose]);
 
   function renderComponents(components: Component[]): React.ReactNode {
     return components.map((component: Component) => {
