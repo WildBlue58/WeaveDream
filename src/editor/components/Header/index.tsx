@@ -1,17 +1,17 @@
 import { useState } from "react";
-import { Button, message } from "antd";
+import { message } from "antd";
 import {
-  SaveOutlined,
   EyeOutlined,
-  UndoOutlined,
+  FileTextOutlined,
   RedoOutlined,
+  SaveOutlined,
+  UndoOutlined,
 } from "@ant-design/icons";
 import { useComponentsStore } from "../../stores/components";
 import { Preview } from "../Preview";
 
 export function Header() {
-  const { components, undo, redo, history, historyIndex } =
-    useComponentsStore();
+  const { components, undo, redo, history, historyIndex } = useComponentsStore();
   const [previewOpen, setPreviewOpen] = useState(false);
 
   const canUndo = historyIndex > 0;
@@ -24,119 +24,93 @@ export function Header() {
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      const timestamp = new Date()
-        .toISOString()
-        .replace(/[:.]/g, "-")
-        .slice(0, -5);
+      const timestamp = new Date().toISOString().replace(/[:.]/g, "-").slice(0, -5);
       link.download = `weavedream-editor-${timestamp}.json`;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
-      message.success("保存成功！");
+      message.success("页面结构已导出为 JSON");
     } catch (error) {
       message.error("保存失败，请重试");
       console.error("Save error:", error);
     }
   };
 
-  const handlePreview = () => {
-    setPreviewOpen(true);
-  };
-
   return (
-    <div
-      className="h-[64px] flex items-center justify-between px-6 border-b transition-all duration-200"
-      style={{
-        backgroundColor: "var(--bg-primary)",
-        borderColor: "var(--border-color-light)",
-        boxShadow: "var(--shadow-sm)",
-      }}
-    >
-      {/* Logo 和标题 */}
-      <div className="flex items-center gap-3">
-        <div
-          className="w-10 h-10 rounded-lg flex items-center justify-center transition-all duration-200 hover-lift"
-          style={{
-            background: "var(--gradient-primary)",
-            boxShadow: "var(--shadow-sm)",
-          }}
-        >
-          <span className="text-xl font-bold" style={{ color: "#667EEA" }}>
-            织
+    <>
+      <header className="wd-topbar">
+        <div className="wd-brand">
+          <div className="wd-brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M5 7.5h9.5a3 3 0 0 1 0 6H9" />
+              <path d="M19 5.5v7.5" />
+              <path d="M5 12.5h8a3 3 0 0 1 0 6H6" />
+              <path d="M5 5.5v5" />
+            </svg>
+          </div>
+          <h1 className="wd-brand-name">织梦</h1>
+          <span className="wd-brand-en">WeaveDream</span>
+        </div>
+
+        <div className="wd-project">
+          <span className="wd-project-icon" aria-hidden="true">
+            <FileTextOutlined />
           </span>
-        </div>
-        <h1
-          className="text-xl font-bold transition-colors duration-200"
-          style={{ color: "var(--text-primary)" }}
-        >
-          织梦
-        </h1>
-      </div>
-
-      {/* 工具栏 */}
-      <div className="flex items-center gap-2">
-        {/* 历史操作组 */}
-        <div className="flex items-center gap-2 px-2 py-1 rounded-lg transition-all duration-200 hover:bg-gray-50">
-          <Button
-            type="default"
-            icon={<UndoOutlined />}
-            onClick={undo}
-            disabled={!canUndo}
-            title="撤销 (Ctrl+Z)"
-            className="transition-all duration-200"
-            style={{
-              borderColor: canUndo
-                ? "var(--border-color)"
-                : "var(--border-color-light)",
-            }}
-          >
-            撤销
-          </Button>
-          <Button
-            type="default"
-            icon={<RedoOutlined />}
-            onClick={redo}
-            disabled={!canRedo}
-            title="重做 (Ctrl+Y)"
-            className="transition-all duration-200"
-            style={{
-              borderColor: canRedo
-                ? "var(--border-color)"
-                : "var(--border-color-light)",
-            }}
-          >
-            重做
-          </Button>
+          <div>
+            <div className="wd-project-name">未命名页面</div>
+            <div className="wd-project-meta">
+              <span className="wd-status-dot" aria-hidden="true" />
+              草稿 · 编辑历史已开启
+            </div>
+          </div>
         </div>
 
-        {/* 分隔线 */}
-        <div
-          className="w-px h-8 mx-2 transition-colors duration-200"
-          style={{ backgroundColor: "var(--border-color-light)" }}
-        />
-
-        {/* 操作按钮组 */}
-        <div className="flex items-center gap-2">
-          <Button
-            type="primary"
-            icon={<SaveOutlined />}
+        <div className="wd-top-actions">
+          <div className="wd-history-group">
+            <button
+              type="button"
+              className="wd-button wd-button--quiet"
+              onClick={undo}
+              disabled={!canUndo}
+              title="撤销 (Ctrl+Z)"
+            >
+              <UndoOutlined aria-hidden="true" />
+              <span className="wd-action-label">撤销</span>
+            </button>
+            <button
+              type="button"
+              className="wd-button wd-button--quiet"
+              onClick={redo}
+              disabled={!canRedo}
+              title="重做 (Ctrl+Y)"
+            >
+              <RedoOutlined aria-hidden="true" />
+              <span className="wd-action-label">重做</span>
+            </button>
+          </div>
+          <span className="wd-top-divider" aria-hidden="true" />
+          <button
+            type="button"
+            className="wd-button wd-button--primary"
             onClick={handleSave}
-            className="transition-all duration-200 hover-lift"
+            title="保存并导出 JSON"
           >
-            保存
-          </Button>
-          <Button
-            type="default"
-            icon={<EyeOutlined />}
-            onClick={handlePreview}
-            className="transition-all duration-200 hover-lift"
+            <SaveOutlined aria-hidden="true" />
+            <span className="wd-action-label">保存 JSON</span>
+          </button>
+          <button
+            type="button"
+            className="wd-button wd-button--outline"
+            onClick={() => setPreviewOpen(true)}
+            title="预览当前页面"
           >
-            预览
-          </Button>
+            <EyeOutlined aria-hidden="true" />
+            <span className="wd-action-label">预览</span>
+          </button>
         </div>
-      </div>
+      </header>
       <Preview open={previewOpen} onClose={() => setPreviewOpen(false)} />
-    </div>
+    </>
   );
 }

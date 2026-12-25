@@ -6,6 +6,7 @@ import {
   ArrowDownOutlined,
 } from "@ant-design/icons";
 import { useComponentsStore, getComponentById } from "../../stores/components";
+import type { Component } from "../../stores/components";
 
 interface ComponentToolbarProps {
   componentId: number;
@@ -51,21 +52,10 @@ export function ComponentToolbar({
 
   return (
     <div
-      className="absolute scale-in transition-all duration-200"
-      style={{
-        top: `${position.top}px`,
-        left: `${position.left}px`,
-        zIndex: 1070,
-        borderRadius: "var(--radius-lg)",
-        backgroundColor: "rgba(255, 255, 255, 0.95)",
-        backdropFilter: "blur(10px)",
-        border: "1px solid var(--border-color-light)",
-        boxShadow: "var(--shadow-lg)",
-        padding: "var(--spacing-xs)",
-        display: "flex",
-        alignItems: "center",
-        gap: "var(--spacing-xs)",
-      }}
+      className="wd-component-toolbar"
+      style={{ top: `${position.top}px`, left: `${position.left}px` }}
+      role="toolbar"
+      aria-label="选中组件操作"
       onClick={(e) => e.stopPropagation()}
     >
       <Tooltip title="删除">
@@ -73,53 +63,38 @@ export function ComponentToolbar({
           type="text"
           size="small"
           danger
+          aria-label="删除组件"
           icon={<DeleteOutlined />}
           onClick={handleDelete}
-          className="transition-all duration-200 hover:scale-110"
-          style={{
-            borderRadius: "var(--radius-sm)",
-          }}
         />
       </Tooltip>
       <Tooltip title="复制">
         <Button
           type="text"
           size="small"
+          aria-label="复制组件"
           icon={<CopyOutlined />}
           onClick={handleCopy}
-          className="transition-all duration-200 hover:scale-110"
-          style={{
-            borderRadius: "var(--radius-sm)",
-            color: "var(--text-secondary)",
-          }}
         />
       </Tooltip>
       <Tooltip title="上移">
         <Button
           type="text"
           size="small"
+          aria-label="上移组件"
           icon={<ArrowUpOutlined />}
           onClick={handleMoveUp}
           disabled={!canMove.canMoveUp}
-          className="transition-all duration-200 hover:scale-110"
-          style={{
-            borderRadius: "var(--radius-sm)",
-            color: "var(--text-secondary)",
-          }}
         />
       </Tooltip>
       <Tooltip title="下移">
         <Button
           type="text"
           size="small"
+          aria-label="下移组件"
           icon={<ArrowDownOutlined />}
           onClick={handleMoveDown}
           disabled={!canMove.canMoveDown}
-          className="transition-all duration-200 hover:scale-110"
-          style={{
-            borderRadius: "var(--radius-sm)",
-            color: "var(--text-secondary)",
-          }}
         />
       </Tooltip>
     </div>
@@ -130,8 +105,8 @@ export function ComponentToolbar({
  * 检查组件是否可以移动
  */
 function checkCanMove(
-  component: any,
-  components: any[]
+  component: Component,
+  components: Component[]
 ): { canMoveUp: boolean; canMoveDown: boolean } {
   if (!component.parentId) {
     // 顶级组件，检查在顶级数组中的位置
@@ -143,7 +118,7 @@ function checkCanMove(
   }
 
   // 找到父组件
-  const findParent = (comps: any[]): any => {
+  const findParent = (comps: Component[]): Component | null => {
     for (const comp of comps) {
       if (comp.id === component.parentId) return comp;
       if (comp.children) {
@@ -160,7 +135,7 @@ function checkCanMove(
   }
 
   const siblings = parent.children;
-  const index = siblings.findIndex((c: any) => c.id === component.id);
+  const index = siblings.findIndex((child) => child.id === component.id);
 
   return {
     canMoveUp: index > 0,

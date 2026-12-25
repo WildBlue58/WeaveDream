@@ -1,3 +1,5 @@
+import type { CSSProperties, Ref } from "react";
+import { FileTextOutlined } from "@ant-design/icons";
 import type { CommonComponentProps } from "../../interface";
 import { useMaterialDrop } from "../../hooks/useMaterialDrop";
 
@@ -21,78 +23,48 @@ export interface PageProps {
 function Page({
   id,
   children,
-  flexDirection,
-  justifyContent,
-  alignItems,
-  gap,
-  padding,
+  flexDirection = "column",
+  justifyContent = "flex-start",
+  alignItems = "stretch",
+  gap = 0,
+  padding = 32,
   margin,
   backgroundColor,
-  minHeight,
+  minHeight = 600,
 }: PageProps & CommonComponentProps) {
   const { drop, canDrop } = useMaterialDrop(
-    [
-      "Button",
-      "Container",
-      "Text",
-      "Input",
-      "Image",
-      "Card",
-      "Divider",
-      "Title",
-    ],
+    ["Button", "Container", "Text", "Input", "Image", "Card", "Divider", "Title"],
     id
   );
 
-  const style: React.CSSProperties = {
-    display: "flex",
-    flexDirection: flexDirection || "column",
-    justifyContent: justifyContent || "flex-start",
-    alignItems: alignItems || "stretch",
-    gap: gap ? `${gap}px` : undefined,
-  };
-
-  const finalStyle: React.CSSProperties = {
-    ...style,
-    padding: padding !== undefined ? `${padding}px` : "var(--spacing-xl)",
+  const style: CSSProperties = {
+    flexDirection,
+    justifyContent,
+    alignItems,
+    gap: `${gap}px`,
+    padding: `${padding}px`,
     margin: margin !== undefined ? `${margin}px` : undefined,
-    minHeight: minHeight !== undefined ? `${minHeight}px` : "600px",
-    borderRadius: "var(--radius-lg)",
-    transition: "all var(--duration-normal) var(--ease-out)",
-    backgroundColor:
-      backgroundColor ||
-      (canDrop ? "var(--primary-light)" : "var(--bg-primary)"),
-    border: canDrop
-      ? "2px dashed var(--primary-color)"
-      : "1px solid var(--border-color-light)",
-    boxShadow: canDrop ? "var(--shadow-primary)" : "var(--shadow-sm)",
+    minHeight: `${minHeight}px`,
+    backgroundColor: backgroundColor || "transparent",
   };
 
   return (
-    <div ref={drop as any} style={finalStyle}>
+    <div
+      ref={drop as unknown as Ref<HTMLDivElement>}
+      style={style}
+      className={`wd-material-page${canDrop ? " is-drop-target" : ""}`}
+    >
       {children || (
-        <div
-          className="flex flex-col items-center justify-center h-full transition-all duration-200 fade-in"
-          style={{ color: "var(--text-tertiary)" }}
-        >
-          <div
-            className="w-16 h-16 rounded-full flex items-center justify-center mb-4 transition-all duration-200"
-            style={{
-              backgroundColor: "var(--bg-secondary)",
-              boxShadow: "var(--shadow-md)",
-            }}
-          >
-            <div className="text-3xl">📄</div>
-          </div>
-          <div
-            className="text-sm font-medium transition-colors duration-200"
-            style={{ color: "var(--text-secondary)" }}
-          >
-            拖拽组件到页面开始构建
-          </div>
+        <div className="wd-page-placeholder">
+          <span className="wd-page-placeholder-icon" aria-hidden="true">
+            <FileTextOutlined />
+          </span>
+          <strong>把组件放进这张页面</strong>
+          <span>从左侧拖入组件，或点击组件直接添加</span>
         </div>
       )}
     </div>
   );
 }
+
 export default Page;

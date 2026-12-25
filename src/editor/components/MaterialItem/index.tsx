@@ -1,90 +1,44 @@
-import { useDrag } from "react-dnd";
 import { useRef } from "react";
+import { useDrag } from "react-dnd";
+import { PlusOutlined } from "@ant-design/icons";
+import {
+  fallbackMaterialGlyph,
+  getMaterialLabel,
+  materialGlyphs,
+} from "./materialMeta";
 
 export interface MaterialItemProps {
   name: string;
+  onAdd: (name: string) => void;
 }
 
-// 组件图标映射
-const componentIcons: { [key: string]: string } = {
-  Page: "📄",
-  Container: "📦",
-  Card: "🃏",
-  Button: "🔘",
-  Text: "📝",
-  Title: "📌",
-  Input: "📥",
-  Image: "🖼️",
-  Divider: "➖",
-};
-
-export function MaterialItem(props: MaterialItemProps) {
-  const { name } = props;
-  const ref = useRef<HTMLDivElement>(null);
-  const [collected, drag] = useDrag({
+export function MaterialItem({ name, onAdd }: MaterialItemProps) {
+  const ref = useRef<HTMLButtonElement>(null);
+  const [{ isDragging }, drag] = useDrag({
     type: name,
-    // 数据项
-    item: {
-      type: name,
-    },
-    collect: (monitor) => ({
-      isDragging: monitor.isDragging(),
-    }),
+    item: { type: name },
+    collect: (monitor) => ({ isDragging: monitor.isDragging() }),
   });
 
   drag(ref);
-
-  const icon = componentIcons[name] || "📦";
+  const Glyph = materialGlyphs[name] ?? fallbackMaterialGlyph;
 
   return (
-    <div
+    <button
       ref={ref}
-      className={`
-        w-full
-        rounded-lg
-        p-3
-        cursor-move
-        transition-all
-        duration-200
-        hover-lift
-        active:scale-[0.98]
-        ${collected.isDragging ? "opacity-50" : "opacity-100"}
-      `}
-      style={{
-        backgroundColor: collected.isDragging
-          ? "var(--primary-light)"
-          : "var(--bg-primary)",
-        border: `1px solid ${
-          collected.isDragging
-            ? "var(--primary-color)"
-            : "var(--border-color-light)"
-        }`,
-        borderRadius: "var(--radius-md)",
-        boxShadow: collected.isDragging
-          ? "var(--shadow-primary)"
-          : "var(--shadow-sm)",
-      }}
+      type="button"
+      className={`wd-material-item${isDragging ? " is-dragging" : ""}`}
+      onClick={() => onAdd(name)}
+      aria-label={`添加 ${name}`}
+      title={`拖拽到画布，或点击添加 ${getMaterialLabel(name)}`}
     >
-      <div className="flex items-center gap-3">
-        <div
-          className="w-8 h-8 rounded-md flex items-center justify-center transition-all duration-200"
-          style={{
-            backgroundColor: "var(--primary-light)",
-          }}
-        >
-          <span className="text-base">{icon}</span>
-        </div>
-        <span
-          className="text-sm font-medium transition-colors duration-200"
-          style={{
-            color: collected.isDragging
-              ? "var(--primary-color)"
-              : "var(--text-primary)",
-          }}
-        >
-          {name}
-        </span>
-      </div>
-    </div>
+      <span className="wd-material-icon" aria-hidden="true">
+        <Glyph />
+      </span>
+      <span>{name}</span>
+      <span className="wd-material-add" aria-hidden="true">
+        <PlusOutlined />
+      </span>
+    </button>
   );
 }

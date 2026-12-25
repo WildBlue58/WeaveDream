@@ -54,7 +54,7 @@ export function useToolbarPosition({
 
       // 工具栏高度约 40px，间距 5px
       const toolbarHeight = 45;
-      const toolbarWidth = 200; // 工具栏宽度约200px
+      const toolbarWidth = 136; // 四个图标按钮与内边距的估算宽度
 
       // 判断是否在顶部（距离顶部小于 80px 时，工具栏显示在下方）
       const showBelow = componentTop < 80;

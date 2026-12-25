@@ -21,14 +21,22 @@ export function Preview({ open, onClose }: PreviewProps) {
       }
 
       return React.createElement(
-        config.component,
+        "div",
         {
           key: component.id,
-          id: component.id,
-          ...config.defaultProps,
-          ...component.props,
+          className: `wd-node-shell${
+            component.name === "Page" ? " is-page" : ""
+          }`,
         },
-        renderComponents(component.children || [])
+        React.createElement(
+          config.component,
+          {
+            id: component.id,
+            ...config.defaultProps,
+            ...component.props,
+          },
+          renderComponents(component.children || [])
+        )
       );
     });
   }
@@ -38,30 +46,12 @@ export function Preview({ open, onClose }: PreviewProps) {
       open={open}
       onCancel={onClose}
       footer={null}
-      width="95vw"
-      style={{ 
-        top: 20,
-        borderRadius: 'var(--radius-xl)',
-      }}
-      bodyStyle={{ 
-        padding: 0, 
-        height: '90vh', 
-        overflow: 'auto',
-        backgroundColor: 'var(--bg-primary)',
-      }}
-      styles={{
-        content: {
-          borderRadius: 'var(--radius-xl)',
-          boxShadow: 'var(--shadow-xl)',
-        }
-      }}
+      title="实时预览"
+      width="min(1120px, calc(100vw - 32px))"
+      rootClassName="wd-preview-modal"
+      style={{ top: 24 }}
     >
-      <div 
-        className="w-full min-h-full p-8 transition-all duration-200"
-        style={{ 
-          backgroundColor: 'var(--bg-primary)',
-        }}
-      >
+      <div className="wd-canvas wd-preview-canvas">
         {renderComponents(components)}
       </div>
     </Modal>

@@ -1,4 +1,5 @@
 import { Card as AntdCard } from "antd";
+import type { Ref } from "react";
 import type { CommonComponentProps } from "../../interface";
 import { useMaterialDrop } from "../../hooks/useMaterialDrop";
 
@@ -34,7 +35,7 @@ const Card = ({
   );
 
   return (
-    <div ref={drop as any}>
+    <div ref={drop as unknown as Ref<HTMLDivElement>}>
       <AntdCard
         title={title || "卡片标题"}
         bordered={bordered !== false}

@@ -46,19 +46,11 @@ export function renderComponents({
           onSelectComponent(component.id);
         }}
         className={`
-          transition-all duration-200
-          ${isSelected ? "ring-2 ring-offset-2 ring-blue-500" : ""}
-          ${component.name !== "Page" ? "cursor-pointer hover:opacity-90" : ""}
-          inline-block
-          ${component.name === "Page" ? "w-full" : ""}
+          wd-node-shell
+          is-selectable
+          ${isSelected ? "is-selected" : ""}
+          ${component.name === "Page" ? "is-page" : ""}
         `}
-        style={
-          isSelected
-            ? ({
-                boxShadow: "var(--shadow-primary)",
-              } as React.CSSProperties)
-            : {}
-        }
       >
         {React.createElement(
           config.component,
