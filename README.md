@@ -1,338 +1,172 @@
-# 🎨 织梦 (WeaveDream)
+# 织梦 WeaveDream
 
-> 一个可视化低代码页面构建工具，支持拖拽式组件编排、实时属性配置和 JSON 数据驱动渲染。
+> 在浏览器中搭建、调整并导出页面的可视化编辑器。
 
-[![React](https://img.shields.io/badge/React-19.1.1-61DAFB?logo=react)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.8.3-3178C6?logo=typescript)](https://www.typescriptlang.org/)
-[![Vite](https://img.shields.io/badge/Vite-7.1.2-646CFF?logo=vite)](https://vitejs.dev/)
-[![Zustand](https://img.shields.io/badge/Zustand-5.0.8-FF6B6B)](https://zustand-demo.pmnd.rs/)
-[![在线演示](https://img.shields.io/badge/在线演示-WeaveDream-00D4AA?logo=vercel)](https://weave-dream.vercel.app/)
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-7-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
+[![MIT](https://img.shields.io/badge/License-MIT-2ea44f)](./LICENSE)
 
-🌐 **在线演示**: [https://weave-dream.vercel.app/](https://weave-dream.vercel.app/)
+[在线演示](https://weave-dream.vercel.app/) · [设计系统](./DESIGN.md) · [产品约束](./PRODUCT.md) · [文档索引](./docs/INDEX.md)
 
-## 📋 项目简介
+织梦是一个纯前端低代码页面编辑器。它把深石墨色的专业工作台与暖白画布放在一起，让用户从空白页或预设起稿，通过拖拽或点按添加组件，在画布上直接选择节点，并在右侧完成内容与布局调整。
 
-织梦（WeaveDream）是一个企业级可视化低代码编辑器，允许用户通过直观的拖拽界面快速构建页面结构。编辑器采用 JSON 数据驱动架构，支持组件树管理、实时预览、历史记录等核心功能，适用于快速原型开发、页面配置化生成等场景。如同编织梦想，让创意在画布上自由绽放。
+当前版本聚焦一个真实、完整、可独立运行的浏览器端编辑流程，不依赖后端、账号或远程存储。
 
-### 核心价值
-
-- 🚀 **提升开发效率**：通过可视化编辑替代传统手写代码，大幅缩短页面开发周期
-- 📦 **JSON 数据驱动**：编辑结果导出为标准 JSON 格式，易于存储、传输和渲染
-- 🔧 **高度可扩展**：基于注册表模式的插件化架构，支持轻松扩展组件和功能
-- 💎 **类型安全**：完整的 TypeScript 类型系统，保障开发体验和代码质量
-
-## ✨ 核心功能
-
-### 1. 可视化拖拽编辑
-
-- 支持从组件库拖拽组件到画布
-- 实时可视化反馈，所见即所得
-- 支持嵌套组件结构，灵活构建复杂页面
-
-### 2. 实时属性配置
-
-- 选中组件后实时编辑属性
-- 9 种基础组件类型，每种都有专属属性编辑器
-- 属性变更即时生效，无需手动刷新
-
-### 3. 组件树管理
-
-- 可视化组件树结构
-- 支持组件选择、删除、移动操作
-- 智能工具栏定位，提供快捷操作入口
-
-### 4. 撤销/重做历史
-
-- 完整的历史记录管理（最多 50 步）
-- 支持撤销/重做操作，快速回退错误编辑
-- 键盘快捷键支持（Ctrl+Z / Ctrl+Y）
-
-### 5. 复制/粘贴功能
-
-- 支持组件及其子树的复制粘贴
-- 智能 ID 生成，确保数据结构完整性
-- 键盘快捷键支持（Ctrl+C / Ctrl+V）
-
-### 6. 实时预览
-
-- 一键预览最终渲染效果
-- 模态窗口展示，不影响编辑流程
-- 基于实际组件树数据渲染
-
-### 7. JSON 数据导出
-
-- 一键导出完整的组件树 JSON 数据
-- 标准格式，易于集成到后端系统
-- 自动生成带时间戳的文件名
-
-### 8. 键盘快捷键
-
-- `Ctrl+Z` / `Ctrl+Y`：撤销/重做
-- `Ctrl+C` / `Ctrl+V`：复制/粘贴组件
-- `Delete`：删除选中组件
-
-## 🏗️ 技术架构
-
-### 技术栈
-
-| 分类 | 技术 | 版本 | 用途 |
-|------|------|------|------|
-| **前端框架** | React | 19.1.1 | UI 框架 |
-| **类型系统** | TypeScript | 5.8.3 | 类型安全 |
-| **构建工具** | Vite | 7.1.2 | 构建和开发服务器 |
-| **样式方案** | TailwindCSS | 4.1.13 | 原子化 CSS 框架 |
-| **状态管理** | Zustand | 5.0.8 | 轻量级状态管理 |
-| **拖拽功能** | React DnD | 16.0.1 | 拖拽交互实现 |
-| **布局组件** | Allotment | 1.20.4 | 可调整大小的分栏布局 |
-| **UI 组件** | Ant Design | 5.27.3 | 企业级 UI 组件库 |
-
-### 架构设计
+## 界面结构
 
 ```text
-┌─────────────────────────────────────────────────────────────┐
-│                        应用层 (App)                          │
-├─────────────────────────────────────────────────────────────┤
-│  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────┐   │
-│  │  Header  │  │ Material │  │ EditArea │  │ Setting  │   │
-│  └──────────┘  └──────────┘  └──────────┘  └──────────┘   │
-├─────────────────────────────────────────────────────────────┤
-│                     状态管理层 (Store)                        │
-│  ┌────────────────────┐  ┌────────────────────┐            │
-│  │  components.tsx    │  │ component-config   │            │
-│  │  (组件树状态)       │  │ (组件配置注册)      │            │
-│  └────────────────────┘  └────────────────────┘            │
-├─────────────────────────────────────────────────────────────┤
-│                     物料组件层 (Materials)                    │
-│  Page │ Container │ Button │ Text │ Input │ Image │ ...   │
-├─────────────────────────────────────────────────────────────┤
-│                     属性编辑器层 (PropertyEditor)             │
-│  注册表模式 │ 编辑器映射 │ 类型定义 │ 统一接口              │
-└─────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────┐
+│ 品牌 / 项目状态                          撤销 · 重做 · 导出 · 预览  │
+├───────────────┬───────────────────────────────┬─────────────────────┤
+│ 组件 / 图层   │  桌面 / 手机画布               │  属性检查器          │
+│ 搜索与组件库  │  暖白纸张与真实组件树           │  内容、布局与 JSON    │
+│ 层级与祖先路径│  选择、拖动、移动、复制、删除    │  实时编辑与历史记录    │
+├───────────────┴───────────────────────────────┴─────────────────────┤
+│ 手机：组件 / 画布 / 属性三入口底栏                                    │
+└─────────────────────────────────────────────────────────────────────┘
 ```
 
-### 数据流
+在线版本可直接查看整体视觉；仓库内不提交截图等生成物，最终验收图保存在项目外的 `D:\Projects\uiux-redesign-report\after\`。
 
-1. **组件注册**：物料组件通过 `component-config.tsx` 注册到系统
-2. **拖拽添加**：用户拖拽组件 → 触发 `addComponent` → 更新组件树
-3. **属性编辑**：选择组件 → 路由到对应编辑器 → 更新组件属性
-4. **状态同步**：所有变更通过 Zustand Store 统一管理
-5. **数据导出**：组件树序列化为 JSON 格式导出
+## 核心能力
 
-## 💡 技术亮点
+- **从真实结果起稿**：空白画布提供三种可编辑预设，生成的是真实组件树，而不是静态示意。
+- **拖拽与点按双路径**：组件库支持拖到画布或直接点按添加，不把操作能力绑定在单一输入方式上。
+- **九种基础物料**：Page、Container、Card、Button、Text、Title、Input、Image、Divider。
+- **嵌套与层级管理**：Container、Card、Page 支持子组件；图层树展示父子缩进，属性面板提供可点击的祖先路径。
+- **实时属性编辑**：每种物料都有对应的属性编辑器，修改会立即反映到画布。
+- **克制的历史模型**：组件增删、移动、复制粘贴和属性修改均可撤销/重做，连续输入会合并为一次属性变更，撤销后仍保留有效的当前选区。
+- **桌面与手机布局**：桌面使用三栏工作区，窄屏切换为单工作区与三入口底栏；画布可切换桌面和手机宽度。
+- **实时预览与 JSON 导出**：预览复用真实组件树；导出得到可继续处理的标准 JSON。
 
-### 1. 模块化架构设计
+## 快速开始
 
-- **清晰的分层架构**：UI 层、物料层、状态层、工具层职责分明
-- **组件化开发**：每个功能模块独立封装，低耦合高内聚
-- **插件化扩展**：基于注册表模式，支持组件和编辑器动态注册
+环境要求：
 
-```typescript
-// 组件注册示例
-registerComponent('Button', {
-  name: 'Button',
-  defaultProps: { text: '按钮', type: 'primary' },
-  component: Button
-});
-```
-
-### 2. 状态管理方案
-
-- **Zustand 轻量级状态管理**：相比 Redux 更简洁，性能优异
-- **JSON 数据驱动**：编辑器的本质是编辑 JSON 数据
-- **历史记录管理**：自动保存编辑历史，支持撤销/重做
-- **类型安全**：完整的 TypeScript 类型定义，编译时检查
-
-### 3. 代码质量保障
-
-- **文件行数限制**：单个文件不超过 300 行，组件文件不超过 200 行
-- **单一职责原则**：每个文件只负责一个功能
-- **代码重构成果**：PropertyEditor 从 1036 行重构为模块化结构（主文件约 50 行）
-- **ESLint 规范**：严格的代码检查，保障代码质量
-
-### 4. 可扩展性设计
-
-- **注册表模式**：组件和编辑器通过注册表统一管理
-- **编辑器路由**：自动根据组件类型路由到对应编辑器
-- **类型安全扩展**：通过 TypeScript 接口约束，确保扩展的一致性
-
-```typescript
-// 编辑器注册表
-const editorRegistry: EditorRegistry = {
-  'Button': ButtonEditor,
-  'Text': TextEditor,
-  // ... 更多编辑器
-};
-```
-
-### 5. 用户体验优化
-
-- **实时反馈**：属性变更即时生效，无需手动刷新
-- **键盘快捷键**：完整的快捷键支持，提升操作效率
-- **智能工具栏**：自动定位到选中组件，提供快捷操作
-- **空状态处理**：友好的空画布提示
-
-## 🚀 快速开始
-
-### 环境要求
-
-- Node.js >= 16.0.0
-- pnpm >= 8.0.0（推荐使用 pnpm，也可使用 npm 或 yarn）
-
-### 安装依赖
+- Node.js `20.19+` 或 `22.12+`
+- pnpm `9+`
 
 ```bash
 pnpm install
-```
-
-### 启动开发服务器
-
-```bash
 pnpm dev
 ```
 
-访问 `http://localhost:5173` 即可使用编辑器。
+打开终端输出的本地地址，默认是 `http://localhost:5173/`。若需要固定到设计验收端口：
 
-### 构建生产版本
+```bash
+pnpm dev --host 127.0.0.1 --port 5177
+```
+
+构建生产版本：
 
 ```bash
 pnpm build
+pnpm preview
 ```
 
-构建产物将输出到 `dist/` 目录。
+## 设计与交互
 
-### 代码检查
+设计方向是 **“石墨工作台上的暖白纸张”**：
 
-```bash
-pnpm lint
+- 深色外壳负责承载工具与检查器，让唯一明亮的画布成为视觉中心。
+- 橙色只用于主操作、当前选择和关键状态，不承担装饰填充。
+- 空画布不是空白占位，而是同时提供标题说明、组件入口与三种起稿方式。
+- 桌面与手机都保留完整功能；手机端通过底栏在组件、画布和属性之间切换。
+- 所有操作同时提供文字、形状或位置提示，关键控件拥有可访问名称与清晰焦点态。
+- 动效只服务于状态变化，并在 `prefers-reduced-motion` 下关闭位移和缩放。
+
+完整的色彩角色、字号层级、组件状态、响应式规则与反模式见 [DESIGN.md](./DESIGN.md)。
+
+### 开源基准与借鉴边界
+
+本轮交互升级参考了同类开源编辑器的公开设计与实现，只借鉴机制，不复制品牌视觉：
+
+| 来源 | 借鉴内容 |
+| --- | --- |
+| [Puckeditor/Puck](https://github.com/puckeditor/puck) | 基于真实组件路径的面包屑与祖先跳转 |
+| [GrapesJS](https://github.com/GrapesJS/grapesjs) | Undo Manager 的完整历史思路、导航器与设备宽度意识 |
+| [Craft.js](https://github.com/prevwong/craft.js) | 可序列化组件树、分层面板与 React 原生编辑边界 |
+| [Webstudio](https://github.com/webstudio-is/webstudio) | 高密度专业编辑器外壳、快捷键可发现性与持续同步状态意识 |
+| [Alibaba LowCodeEngine](https://github.com/alibaba/lowcode-engine) | 面向扩展的编辑器分区与协议化思维 |
+
+## 技术架构
+
+```mermaid
+flowchart LR
+  UI["Header / 组件库 / 画布 / 属性面板"] --> Store["Zustand 组件树与历史记录"]
+  Store --> Materials["9 种物料组件"]
+  Store --> Editors["PropertyEditor 注册表"]
+  Store --> Preview["实时预览"]
+  Store --> Export["JSON 导出"]
 ```
 
-### 部署到 Vercel
+关键技术选择：
 
-项目已配置好 Vercel 部署，可以通过以下方式部署：
+- **React 19 + TypeScript**：应用源码全部为 TS/TSX，启用严格类型检查。
+- **Vite 7**：负责开发服务器、生产构建与依赖分包。
+- **Zustand**：用单一组件树驱动画布、图层、属性检查器与导出。
+- **React DnD**：处理组件库到容器的拖放。
+- **Ant Design**：保留复杂输入控件、提示与预览弹窗的成熟交互。
+- **CSS Tokens + TailwindCSS**：形成独立、可读的编辑器设计系统，不引入额外大型 UI 框架。
 
-#### 方式一：通过 Vercel Dashboard
+核心数据流：
 
-1. 将项目推送到 GitHub/GitLab/Bitbucket
-2. 访问 [Vercel](https://vercel.com)
-3. 导入项目，Vercel 会自动检测到 Vite 项目
-4. 部署即可（Vercel 会自动运行 `pnpm install` 和 `pnpm build`）
+1. `component-config.tsx` 注册物料及其默认属性。
+2. 组件库操作写入 Zustand 组件树，并建立历史快照。
+3. 画布、图层与祖先路径共享同一份组件数据。
+4. 属性修改经过对应编辑器写回组件树，并在连续输入窗口内合并历史。
+5. 预览和导出直接消费当前组件树，不使用另一套演示数据。
 
-#### 方式二：通过 Vercel CLI
-
-```bash
-# 安装 Vercel CLI
-npm i -g vercel
-
-# 部署
-vercel
-
-# 生产环境部署
-vercel --prod
-```
-
-项目已包含 `vercel.json` 配置文件，支持 SPA 路由重写，可直接部署使用。
-
-## 📁 项目结构
+## 项目结构
 
 ```text
-weavedream-editor/
-├── src/
-│   ├── editor/                    # 编辑器核心模块
-│   │   ├── components/            # UI 组件
-│   │   │   ├── Header/           # 顶部工具栏
-│   │   │   ├── Material/         # 组件库面板
-│   │   │   ├── EditArea/         # 画布编辑区域
-│   │   │   │   ├── hooks/       # 自定义 Hooks
-│   │   │   │   ├── utils/        # 工具函数
-│   │   │   │   └── components/   # 子组件
-│   │   │   ├── Setting/          # 配置面板
-│   │   │   └── PropertyEditor/   # 属性编辑器
-│   │   │       ├── editors/      # 各组件属性编辑器
-│   │   │       └── editorRegistry.tsx  # 编辑器注册表
-│   │   ├── materials/            # 物料组件（9 种基础组件）
-│   │   ├── stores/               # Zustand 状态管理
-│   │   └── hooks/                 # 全局 Hooks
-│   └── main.tsx                  # 应用入口
-├── docs/                         # 项目文档
-│   ├── architecture/             # 架构文档
-│   ├── development/              # 开发指南
-│   ├── components/               # 组件文档
-│   └── agents/                   # AI 代理说明
-├── openspec/                     # OpenSpec 规范
-└── README.md                     # 项目说明
+src/
+├── App.tsx
+├── editor/
+│   ├── components/       # Header、组件库、画布、图层、属性检查器
+│   ├── hooks/            # 拖放等共享交互
+│   ├── materials/        # 9 种真实页面物料
+│   ├── stores/           # 组件树、历史与配置注册
+│   ├── editor.css        # 编辑器界面与响应式规则
+│   ├── presets.ts        # 空画布起稿预设
+│   └── interface.ts
+├── index.css             # 全局设计令牌与基础样式
+└── main.tsx
 ```
 
-### 物料组件
+## 开发脚本
 
-项目内置 9 种基础组件：
+| 命令 | 用途 |
+| --- | --- |
+| `pnpm dev` | 启动 Vite 开发服务器 |
+| `pnpm typecheck` | 运行 TypeScript 严格类型检查 |
+| `pnpm lint` | 运行 ESLint |
+| `pnpm build` | 类型检查并生成生产构建 |
+| `pnpm preview` | 本地预览生产构建 |
 
-- **Page**：页面容器组件
-- **Container**：布局容器组件
-- **Card**：卡片组件
-- **Button**：按钮组件
-- **Text**：文本组件
-- **Title**：标题组件
-- **Input**：输入框组件
-- **Image**：图片组件
-- **Divider**：分割线组件
+## 语言与质量
 
-## 📚 项目文档
+- 应用源码已全部采用 TypeScript/TSX；语言审计仅保留 `eslint.config.js` 这一项工具配置，没有 `.js`/`.jsx` 应用源码。
+- `pnpm typecheck`、`pnpm lint` 与 `pnpm build` 均通过。
+- 项目不引入测试框架，也不在仓库内维护测试文件；交付前以生产构建和真实浏览器渲染验收为准。
 
-完整的项目文档位于 [docs/](./docs/) 目录：
+## 当前边界
 
-- 📖 [架构文档](./docs/architecture/) - 系统架构和目录结构详解
-- 🛠️ [开发指南](./docs/development/) - 代码规范和开发流程
-- 🧩 [组件文档](./docs/components/) - 组件使用说明
-- 🤖 [AI 代理说明](./docs/agents/) - AI 代理配置和使用
+- 数据仅保存在当前浏览器会话内；刷新或关闭页面会丢失未导出的修改，JSON 导出是当前唯一持久化方式。
+- 当前是单页面编辑器，不包含多页面路由、模板市场、账号、云端协作或服务端存储。
+- 预览与画布反映同一组件树的浏览器端渲染结果，不等同于服务端发布产物。
+- 组件能力以仓库内置的九种物料为准，不宣称存在未实现的插件市场或完整设计工具能力。
 
-详细文档索引请查看 [文档索引](./docs/INDEX.md)。
+## 文档
 
-## 🔧 开发规范
+- [设计系统](./DESIGN.md)
+- [产品定义与约束](./PRODUCT.md)
+- [架构说明](./docs/architecture/PROJECT_STRUCTURE.md)
+- [组件开发](./docs/development/COMPONENT_DEVELOPMENT.md)
+- [代码规范](./docs/development/CODING_STANDARDS.md)
+- [文档索引](./docs/INDEX.md)
 
-项目遵循严格的开发规范，保障代码质量：
+## 许可证
 
-- ✅ **TypeScript 类型安全**：完整的类型定义，避免运行时错误
-- ✅ **ESLint 代码检查**：统一的代码风格和质量标准
-- ✅ **文件行数限制**：单个文件不超过 300 行，保持代码可读性
-- ✅ **单一职责原则**：每个模块职责清晰，易于维护
-- ✅ **中文注释规范**：所有注释使用简体中文
-
-更多开发规范请参考 [代码规范文档](./docs/development/CODING_STANDARDS.md)。
-
-## 🎯 适用场景
-
-- **快速原型开发**：快速搭建页面原型，验证产品思路
-- **页面配置化生成**：通过 JSON 配置动态生成页面
-- **低代码平台**：作为低代码平台的核心编辑器模块
-- **CMS 内容管理**：可视化的内容编辑和管理工具
-- **教学演示**：前端工程化、架构设计的教学案例
-
-## 🔄 OpenSpec 规范驱动开发
-
-项目采用 OpenSpec 进行规范驱动的开发：
-
-- 📋 [OpenSpec 项目配置](./openspec/project.md) - 项目上下文和技术栈
-- 📝 [变更记录](./openspec/changes/) - 所有功能变更提案
-- 🤖 [OpenSpec 代理指南](./docs/agents/OPENSPEC_AGENTS.md) - 规范驱动开发流程
-
-## 🤝 贡献指南
-
-欢迎贡献代码！在开始之前，请先阅读：
-
-1. [开发指南](./docs/development/README.md) - 了解开发流程
-2. [代码规范](./docs/development/CODING_STANDARDS.md) - 遵循代码标准
-3. [组件开发指南](./docs/development/COMPONENT_DEVELOPMENT.md) - 如何添加新组件
-
-## 📄 许可证
-
-本项目采用 [MIT 许可证](./LICENSE)。详见 LICENSE 文件。
-
----
-
-<div align="center">
-
-**⭐ 如果这个项目对你有帮助，欢迎 Star！**
-
-Made with ❤️ by [WildBlue58]
-
-</div>
+本项目使用 [MIT License](./LICENSE)。
