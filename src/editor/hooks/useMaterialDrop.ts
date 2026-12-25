@@ -7,6 +7,7 @@ import {
 import {
   useComponentsStore
 } from '../stores/components';
+import { createComponentId } from '../stores/utils';
 
 export function useMaterialDrop(accept:string[], id: number) {
   const {
@@ -25,7 +26,7 @@ export function useMaterialDrop(accept:string[], id: number) {
       const props = componentConfig[item.type].defaultProps;
 
       addComponent({
-        id: new Date().getTime(),
+        id: createComponentId(),
         name: item.type,
         props
       }, id)

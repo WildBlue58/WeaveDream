@@ -14,7 +14,7 @@ import { getComponentById as getComponentByIdUtil } from "./utils";
 export interface Component {
   id: number;
   name: string;
-  props: any;
+  props: Record<string, unknown>;
   children?: Component[];
   parentId?: number;
 }
@@ -30,7 +30,14 @@ interface State {
   selectedComponentId: number | null; // 当前选中的组件 ID
   history: Component[][]; // 历史记录数组（最多保存 50 步）
   historyIndex: number; // 当前历史记录索引
+  historyGroup: HistoryGroup | null; // 连续属性编辑的历史合并组
   copiedComponent: Component | null; // 复制的组件（支持粘贴）
+}
+
+interface HistoryGroup {
+  componentId: number;
+  fieldsKey: string;
+  timestamp: number;
 }
 
 /**
@@ -41,7 +48,10 @@ interface State {
 interface Action {
   addComponent: (component: Component, parentId?: number) => void;
   deleteComponent: (componentId: number) => void;
-  updateComponentProps: (componentId: number, props: any) => void;
+  updateComponentProps: (
+    componentId: number,
+    props: Partial<Component["props"]>
+  ) => void;
   selectComponent: (componentId: number | null) => void;
   undo: () => void;
   redo: () => void;
@@ -56,19 +66,23 @@ interface Action {
  * 历史记录最大步数
  */
 const MAX_HISTORY = 50;
+const HISTORY_GROUP_WINDOW = 600;
+const PARENT_COMPONENT_NAMES = new Set(["Page", "Card", "Container"]);
+
+const INITIAL_COMPONENTS: Component[] = [
+  {
+    id: 1,
+    name: "Page",
+    props: {},
+  },
+];
 
 export const useComponentsStore = create<State & Action>((set, get) => ({
-  components: [
-    {
-      id: 1,
-      name: "Page",
-      props: {},
-      desc: "页面",
-    },
-  ],
+  components: structuredClone(INITIAL_COMPONENTS),
   selectedComponentId: null,
-  history: [],
-  historyIndex: -1,
+  history: [structuredClone(INITIAL_COMPONENTS)],
+  historyIndex: 0,
+  historyGroup: null,
   copiedComponent: null,
 
   saveToHistory: () => {
@@ -81,6 +95,7 @@ export const useComponentsStore = create<State & Action>((set, get) => ({
     set({
       history: newHistory,
       historyIndex: newHistory.length - 1,
+      historyGroup: null,
     });
   },
 
@@ -88,10 +103,19 @@ export const useComponentsStore = create<State & Action>((set, get) => ({
     const state = get();
     if (state.historyIndex > 0) {
       const newIndex = state.historyIndex - 1;
+      const components = JSON.parse(
+        JSON.stringify(state.history[newIndex])
+      ) as Component[];
+      const selectedComponentId =
+        state.selectedComponentId &&
+        getComponentByIdUtil(state.selectedComponentId, components)
+          ? state.selectedComponentId
+          : null;
       set({
-        components: JSON.parse(JSON.stringify(state.history[newIndex])),
+        components,
         historyIndex: newIndex,
-        selectedComponentId: null,
+        selectedComponentId,
+        historyGroup: null,
       });
     }
   },
@@ -100,10 +124,19 @@ export const useComponentsStore = create<State & Action>((set, get) => ({
     const state = get();
     if (state.historyIndex < state.history.length - 1) {
       const newIndex = state.historyIndex + 1;
+      const components = JSON.parse(
+        JSON.stringify(state.history[newIndex])
+      ) as Component[];
+      const selectedComponentId =
+        state.selectedComponentId &&
+        getComponentByIdUtil(state.selectedComponentId, components)
+          ? state.selectedComponentId
+          : null;
       set({
-        components: JSON.parse(JSON.stringify(state.history[newIndex])),
+        components,
         historyIndex: newIndex,
-        selectedComponentId: null,
+        selectedComponentId,
+        historyGroup: null,
       });
     }
   },
@@ -120,7 +153,16 @@ export const useComponentsStore = create<State & Action>((set, get) => ({
     const state = get();
     if (!state.copiedComponent) return;
 
-    get().saveToHistory();
+    let targetParentId = parentId;
+    if (parentId) {
+      const targetParent = getComponentByIdUtil(parentId, state.components);
+      if (
+        targetParent &&
+        !PARENT_COMPONENT_NAMES.has(targetParent.name)
+      ) {
+        targetParentId = targetParent.parentId;
+      }
+    }
 
     let idCounter = new Date().getTime();
     const generateNewIds = (
@@ -131,7 +173,7 @@ export const useComponentsStore = create<State & Action>((set, get) => ({
       const newComponent: Component = {
         ...comp,
         id: newId,
-        parentId: currentParentId || parentId || undefined,
+        parentId: currentParentId || targetParentId || undefined,
       };
       if (comp.children && comp.children.length > 0) {
         newComponent.children = comp.children.map((child) =>
@@ -141,15 +183,21 @@ export const useComponentsStore = create<State & Action>((set, get) => ({
       return newComponent;
     };
 
-    const newComponent = generateNewIds(state.copiedComponent, parentId);
+    const newComponent = generateNewIds(
+      state.copiedComponent,
+      targetParentId
+    );
 
-    if (parentId) {
-      const parentComponent = getComponentByIdUtil(parentId, state.components);
+    if (targetParentId) {
+      const parentComponent = getComponentByIdUtil(
+        targetParentId,
+        state.components
+      );
       if (parentComponent) {
         const updatedComponents = [...state.components];
         const updateParent = (components: Component[]): Component[] => {
           return components.map((comp) => {
-            if (comp.id === parentId) {
+            if (comp.id === targetParentId) {
               return {
                 ...comp,
                 children: [...(comp.children || []), newComponent],
@@ -175,11 +223,11 @@ export const useComponentsStore = create<State & Action>((set, get) => ({
         selectedComponentId: newComponent.id,
       });
     }
+    get().saveToHistory();
   },
 
   selectComponent: (componentId) => set({ selectedComponentId: componentId }),
   addComponent: (component, parentId) => {
-    get().saveToHistory();
     set((state) => {
       if (parentId) {
         // 需要深度复制整个树结构，更新父组件的children
@@ -210,6 +258,7 @@ export const useComponentsStore = create<State & Action>((set, get) => ({
         components: [...state.components, component],
       };
     });
+    get().saveToHistory();
   },
   deleteComponent: (componentId) => {
     if (!componentId) return;
@@ -219,8 +268,6 @@ export const useComponentsStore = create<State & Action>((set, get) => ({
 
     // 不允许删除Page组件
     if (component.name === "Page") return;
-
-    get().saveToHistory();
 
     // 使用深拷贝确保完全新的引用
     const componentsCopy = JSON.parse(JSON.stringify(state.components));
@@ -248,8 +295,18 @@ export const useComponentsStore = create<State & Action>((set, get) => ({
           ? null
           : state.selectedComponentId,
     });
+    get().saveToHistory();
   },
-  updateComponentProps: (componentId: number, props: any) => {
+  updateComponentProps: (componentId, props) => {
+    const state = get();
+    const component = getComponentByIdUtil(componentId, state.components);
+    if (!component) return;
+
+    const hasChangedValue = Object.entries(props).some(
+      ([field, value]) => !Object.is(component.props[field], value)
+    );
+    if (!hasChangedValue) return;
+
     const updateComponentInTree = (components: Component[]): Component[] => {
       return components.map((component) => {
         if (component.id === componentId) {
@@ -264,16 +321,46 @@ export const useComponentsStore = create<State & Action>((set, get) => ({
         return component;
       });
     };
-    // 属性更新不保存历史，避免历史记录过多
-    set({ components: updateComponentInTree(get().components) });
+
+    const components = updateComponentInTree(state.components);
+    const now = Date.now();
+    const fieldsKey = Object.keys(props).sort().join(",");
+    const canMerge =
+      state.historyGroup?.componentId === componentId &&
+      state.historyGroup.fieldsKey === fieldsKey &&
+      now - state.historyGroup.timestamp <= HISTORY_GROUP_WINDOW;
+    const historyGroup: HistoryGroup = {
+      componentId,
+      fieldsKey,
+      timestamp: now,
+    };
+
+    if (canMerge) {
+      const history = [...state.history];
+      history[state.historyIndex] = JSON.parse(
+        JSON.stringify(components)
+      ) as Component[];
+      set({ components, history, historyGroup });
+      return;
+    }
+
+    const history = state.history.slice(0, state.historyIndex + 1);
+    history.push(JSON.parse(JSON.stringify(components)) as Component[]);
+    if (history.length > MAX_HISTORY) {
+      history.shift();
+    }
+    set({
+      components,
+      history,
+      historyIndex: history.length - 1,
+      historyGroup,
+    });
   },
 
   moveComponentUp: (componentId) => {
     const state = get();
     const component = getComponentByIdUtil(componentId, state.components);
     if (!component) return;
-
-    get().saveToHistory();
 
     const moveInArray = (components: Component[]): Component[] => {
       const index = components.findIndex((c) => c.id === componentId);
@@ -317,14 +404,13 @@ export const useComponentsStore = create<State & Action>((set, get) => ({
       // 子组件
       set({ components: moveInChildren(state.components) });
     }
+    get().saveToHistory();
   },
 
   moveComponentDown: (componentId) => {
     const state = get();
     const component = getComponentByIdUtil(componentId, state.components);
     if (!component) return;
-
-    get().saveToHistory();
 
     const moveInArray = (components: Component[]): Component[] => {
       const index = components.findIndex((c) => c.id === componentId);
@@ -368,5 +454,6 @@ export const useComponentsStore = create<State & Action>((set, get) => ({
       // 子组件
       set({ components: moveInChildren(state.components) });
     }
+    get().saveToHistory();
   },
 }));
