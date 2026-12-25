@@ -7,27 +7,37 @@
 [![Vite](https://img.shields.io/badge/Vite-7-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
 [![MIT](https://img.shields.io/badge/License-MIT-2ea44f)](./LICENSE)
 
-[在线演示](https://weave-dream.vercel.app/) · [设计系统](./DESIGN.md) · [产品约束](./PRODUCT.md) · [文档索引](./docs/INDEX.md)
+[![在线体验](https://img.shields.io/badge/在线体验-Vercel-F97316?style=flat-square&logo=vercel&logoColor=white)](https://weave-dream.vercel.app/)
+[设计系统](./DESIGN.md) · [产品约束](./PRODUCT.md) · [文档索引](./docs/INDEX.md)
 
 织梦是一个纯前端低代码页面编辑器。它把深石墨色的专业工作台与暖白画布放在一起，让用户从空白页或预设起稿，通过拖拽或点按添加组件，在画布上直接选择节点，并在右侧完成内容与布局调整。
 
 当前版本聚焦一个真实、完整、可独立运行的浏览器端编辑流程，不依赖后端、账号或远程存储。
 
-## 界面结构
+## 在线演示
 
-```text
-┌─────────────────────────────────────────────────────────────────────┐
-│ 品牌 / 项目状态                          撤销 · 重做 · 导出 · 预览  │
-├───────────────┬───────────────────────────────┬─────────────────────┤
-│ 组件 / 图层   │  桌面 / 手机画布               │  属性检查器          │
-│ 搜索与组件库  │  暖白纸张与真实组件树           │  内容、布局与 JSON    │
-│ 层级与祖先路径│  选择、拖动、移动、复制、删除    │  实时编辑与历史记录    │
-├───────────────┴───────────────────────────────┴─────────────────────┤
-│ 手机：组件 / 画布 / 属性三入口底栏                                    │
-└─────────────────────────────────────────────────────────────────────┘
-```
+打开 [weave-dream.vercel.app](https://weave-dream.vercel.app/) 即可直接体验，无需安装、登录或配置 API。
 
-在线版本可直接查看整体视觉；仓库内不提交截图等生成物，最终验收图保存在项目外的 `D:\Projects\uiux-redesign-report\after\`。
+[![WeaveDream 桌面端编辑器](./docs/screenshots/weave-dream-desktop.png)](https://weave-dream.vercel.app/)
+
+<sub>桌面端：左侧组件库与图层、中间暖白画布、右侧属性检查器，全部由当前组件树实时驱动。</sub>
+
+<p>
+  <a href="https://weave-dream.vercel.app/">
+    <img src="./docs/screenshots/weave-dream-mobile.png" width="320" alt="WeaveDream 移动端编辑器" />
+  </a>
+  <br />
+  <sub>移动端：在 390 px 宽度下保留完整编辑入口，通过“组件 / 画布 / 属性”三个底部入口切换工作区。</sub>
+</p>
+
+推荐体验路径：
+
+1. 在空画布选择任一预设，得到真实、可继续拆分的组件树。
+2. 从组件库拖拽或点按添加物料，再在画布或图层中选择节点。
+3. 在右侧调整内容与布局，体验撤销、重做以及连续输入合并。
+4. 打开实时预览，或导出当前组件树对应的 JSON。
+
+上方图片均来自本项目的本地真实运行态，不包含静态 Mock 拼图。
 
 ## 核心能力
 
