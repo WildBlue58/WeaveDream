@@ -108,9 +108,13 @@ export function EditArea({ onBrowse }: EditAreaProps) {
                   componentRefs,
                   onSelectComponent: selectComponent,
                 })
-              ) : (
-                <EmptyCanvas onUsePreset={handleUsePreset} onBrowse={onBrowse} />
-              )}
+              ) : page ? (
+                <EmptyCanvas
+                  pageId={page.id}
+                  onUsePreset={handleUsePreset}
+                  onBrowse={onBrowse}
+                />
+              ) : null}
               {toolbarPosition && selectedComponentId && (
                 <ComponentToolbar
                   componentId={selectedComponentId}

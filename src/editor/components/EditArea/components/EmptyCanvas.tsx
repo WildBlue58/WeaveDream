@@ -6,10 +6,13 @@ import {
   FormOutlined,
   LayoutOutlined,
 } from "@ant-design/icons";
+import type { Ref } from "react";
 import type { ReactNode } from "react";
+import { useMaterialDrop } from "../../../hooks/useMaterialDrop";
 import type { PresetId } from "../../../presets";
 
 interface EmptyCanvasProps {
+  pageId: number;
   onUsePreset: (preset: PresetId) => void;
   onBrowse: () => void;
 }
@@ -40,9 +43,22 @@ const starters: Array<{
   },
 ];
 
-export function EmptyCanvas({ onUsePreset, onBrowse }: EmptyCanvasProps) {
+export function EmptyCanvas({
+  pageId,
+  onUsePreset,
+  onBrowse,
+}: EmptyCanvasProps) {
+  const { drop, canDrop } = useMaterialDrop(
+    ["Button", "Container", "Text", "Input", "Image", "Card", "Divider", "Title"],
+    pageId
+  );
+
   return (
-    <section className="wd-empty" aria-labelledby="wd-empty-heading">
+    <section
+      ref={drop as unknown as Ref<HTMLElement>}
+      className={`wd-empty${canDrop ? " is-drop-target" : ""}`}
+      aria-labelledby="wd-empty-heading"
+    >
       <div className="wd-empty-intro">
         <p className="wd-empty-eyebrow">WEAVE / 01 · 空白画布</p>
         <h2 className="wd-empty-heading" id="wd-empty-heading">

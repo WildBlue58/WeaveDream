@@ -1109,7 +1109,8 @@
   transition: background 160ms ease, box-shadow 160ms ease;
 }
 
-.wd-material-page.is-drop-target {
+.wd-material-page.is-drop-target,
+.wd-empty.is-drop-target {
   background: #fff2e7;
   box-shadow: inset 0 0 0 2px #c14f1e;
   border-radius: 8px;
