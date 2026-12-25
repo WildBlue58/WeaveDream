@@ -2,6 +2,7 @@ import { useComponentsStore } from "../../stores/components";
 import { useComponentConfigStore } from "../../stores/component-config";
 import type { Component } from "../../stores/components";
 import { getEditor } from "./editorRegistry";
+import type { EditablePropValue, EditableProps } from "./types";
 
 interface PropertyEditorProps {
   component: Component;
@@ -12,9 +13,12 @@ export function PropertyEditor({ component }: PropertyEditorProps) {
   const { componentConfig } = useComponentConfigStore();
   const config = componentConfig[component.name];
   const defaultProps = config?.defaultProps || {};
-  const currentProps = { ...defaultProps, ...component.props };
+  const currentProps = {
+    ...defaultProps,
+    ...component.props,
+  } as EditableProps;
 
-  const handleChange = (field: string, value: any) => {
+  const handleChange = (field: keyof EditableProps, value: EditablePropValue) => {
     updateComponentProps(component.id, { [field]: value });
   };
 

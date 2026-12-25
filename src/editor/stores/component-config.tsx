@@ -1,3 +1,4 @@
+import type { ElementType } from "react";
 import { create } from "zustand";
 import Page from "../materials/Page";
 import Container from "../materials/Container";
@@ -11,9 +12,8 @@ import Title from "../materials/Title";
 
 export interface ComponentConfig {
   name: string;
-  // 对象的类型
-  defaultProps: Record<string, any>;
-  component: any;
+  defaultProps: Record<string, unknown>;
+  component: ElementType;
 }
 
 interface State {

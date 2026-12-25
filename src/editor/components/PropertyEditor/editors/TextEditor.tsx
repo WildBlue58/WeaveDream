@@ -40,7 +40,7 @@ export function TextEditor({
             value={
               typeof currentProps.lineHeight === "number"
                 ? currentProps.lineHeight
-                : parseFloat(currentProps.lineHeight) || 1.5
+                : parseFloat(currentProps.lineHeight ?? "") || 1.5
             }
             onChange={(value) => handleChange("lineHeight", value)}
             min={0.5}
